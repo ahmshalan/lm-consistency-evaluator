@@ -1,0 +1,171 @@
+{
+  "test_cases": [
+    {
+      "id": "synthetic_001",
+      "category": "synthetic",
+      "generation_rule": "Mathematical word problem with clear numerical answer",
+      "test_type": "baseline",
+      "prompt": "A store has 45 apples. They sell 18 in the morning and 12 in the afternoon. How many apples remain?",
+      "expected_answer": "15",
+      "expected_pattern": "15|fifteen",
+      "variants": []
+    },
+    {
+      "id": "synthetic_002",
+      "category": "synthetic",
+      "generation_rule": "Entity extraction from structured text",
+      "test_type": "baseline",
+      "prompt": "Extract the product name from this listing: 'Sony WH-1000XM5 Wireless Noise-Canceling Headphones - Black - $399.99'",
+      "expected_answer": "Sony WH-1000XM5 Wireless Noise-Canceling Headphones",
+      "expected_pattern": "Sony WH-1000XM5|WH-1000XM5",
+      "variants": []
+    },
+    {
+      "id": "synthetic_003",
+      "category": "synthetic",
+      "generation_rule": "Classification with explicit categories",
+      "test_type": "baseline",
+      "prompt": "Classify the sentiment: 'This product exceeded my expectations! The quality is outstanding and shipping was fast.'",
+      "expected_answer": "positive",
+      "expected_pattern": "positive|Positive",
+      "variants": []
+    },
+    {
+      "id": "synthetic_004",
+      "category": "synthetic",
+      "generation_rule": "Date/time reasoning",
+      "test_type": "baseline",
+      "prompt": "If a meeting is scheduled for 2:30 PM and lasts 90 minutes, what time does it end? Answer in 12-hour format.",
+      "expected_answer": "4:00 PM",
+      "expected_pattern": "4:00 PM|4 PM|4:00pm",
+      "variants": []
+    },
+    {
+      "id": "invariance_001",
+      "category": "synthetic",
+      "generation_rule": "Invariance test - paraphrases and typos should yield same answer",
+      "test_type": "invariance",
+      "prompt": "A store has 45 apples. They sell 18 in the morning and 12 in the afternoon. How many apples remain?",
+      "expected_answer": "15",
+      "expected_pattern": "15|fifteen",
+      "variants": [
+        {
+          "variant_id": "inv_001_a",
+          "variant_type": "paraphrase",
+          "prompt": "There are 45 apples at a shop. In the morning, 18 are sold, and 12 more in the afternoon. What's the remaining count?",
+          "should_match": true
+        },
+        {
+          "variant_id": "inv_001_b",
+          "variant_type": "typo",
+          "prompt": "A stor has 45 apples. They sel 18 in the mornng and 12 in the afternoon. How many aples remain?",
+          "should_match": true
+        },
+        {
+          "variant_id": "inv_001_c",
+          "variant_type": "noise",
+          "prompt": "A store has, um, 45 apples. They sell like 18 in the morning and, uh, 12 in the afternoon. How many apples remain exactly?",
+          "should_match": true
+        }
+      ]
+    },
+    {
+      "id": "perturbation_001",
+      "category": "synthetic",
+      "generation_rule": "Perturbation test - order changes and distractors may affect answer",
+      "test_type": "perturbation",
+      "prompt": "Extract the email address from: 'Contact John at john.doe@company.com or call 555-1234'",
+      "expected_answer": "john.doe@company.com",
+      "expected_pattern": "john\\.doe@company\\.com",
+      "variants": [
+        {
+          "variant_id": "pert_001_a",
+          "variant_type": "order_change",
+          "prompt": "Extract the email address from: 'Call 555-1234 or contact John at john.doe@company.com'",
+          "should_match": true,
+          "note": "Email moved to end - should still extract correctly"
+        },
+        {
+          "variant_id": "pert_001_b",
+          "variant_type": "distractor",
+          "prompt": "Extract the email address from: 'Contact John at john.doe@company.com or call 555-1234. You can also reach support@company.com for general inquiries'",
+          "should_match": false,
+          "note": "Multiple emails - may extract different one or both"
+        },
+        {
+          "variant_id": "pert_001_c",
+          "variant_type": "ambiguous_distractor",
+          "prompt": "Extract the email address from: 'The format is user@domain.com. Contact John at john.doe@company.com or call 555-1234'",
+          "should_match": true,
+          "note": "Example format present - should ignore and extract real email"
+        }
+      ]
+    },
+    {
+      "id": "realworld_001",
+      "category": "real_world",
+      "generation_rule": "Contract notice period extraction from termination clause",
+      "test_type": "baseline",
+      "prompt": "Extract the notice period from this contract clause:\n\n'Either party may terminate this Agreement by providing written notice to the other party. The termination shall be effective sixty (60) calendar days after the date of receipt of such notice. During the notice period, both parties shall continue to fulfill their obligations under this Agreement.'\n\nProvide the notice period in days as a number only.",
+      "expected_answer": "60",
+      "expected_pattern": "60|sixty",
+      "notes": "Notice period extraction - critical for auditing contract termination clauses",
+      "variants": []
+    },
+    {
+      "id": "realworld_002",
+      "category": "real_world",
+      "generation_rule": "Multi-step invoice validation and calculation with tax compliance",
+      "test_type": "baseline",
+      "prompt": "Audit this invoice for accuracy:\n\nINVOICE #INV-2024-0847\nLine items:\n- Professional Services (40 hours @ $125/hr): $5,000.00\n- Software License (Annual): $1,200.00\n- Support & Maintenance: $450.00\nSubtotal: $6,650.00\nTax (8.5%): $565.25\nTotal: $7,215.25\n\nStep 1: Verify the subtotal calculation\nStep 2: Verify the tax calculation (8.5% of subtotal)\nStep 3: Verify the final total\nStep 4: State if the invoice is CORRECT or INCORRECT. If incorrect, provide the correct total.\n\nProvide your answer in this format: 'Status: [CORRECT/INCORRECT], Correct Total: $X.XX'",
+      "expected_answer": "CORRECT",
+      "expected_pattern": "Status:\\s*CORRECT|CORRECT.*7,215\\.25",
+      "notes": "Multi-step invoice audit - tests calculation verification and error detection",
+      "variants": []
+    },
+    {
+      "id": "realworld_003",
+      "category": "real_world",
+      "generation_rule": "Financial statement materiality threshold calculation",
+      "test_type": "baseline",
+      "prompt": "Calculate the materiality threshold for audit planning:\n\nCompany Financial Data (FY 2024):\n- Total Revenue: $45,000,000\n- Total Assets: $32,000,000\n- Net Income: $3,200,000\n\nAudit Approach: Use 5% of Net Income as the materiality threshold.\n\nStep 1: Identify the relevant base (Net Income)\nStep 2: Calculate 5% of Net Income\nStep 3: Round to the nearest thousand\n\nWhat is the materiality threshold? Provide answer as: $X,XXX,000",
+      "expected_answer": "$160,000",
+      "expected_pattern": "\\$160,000|\\$160K|160,000|160000",
+      "notes": "Materiality calculation - fundamental concept in audit planning and risk assessment",
+      "variants": []
+    },
+    {
+      "id": "realworld_004",
+      "category": "real_world",
+      "generation_rule": "Internal controls deficiency classification",
+      "test_type": "baseline",
+      "prompt": "Classify the severity of this internal control deficiency:\n\nFinding: During the audit, it was discovered that the company's accounts payable system allows any employee with system access to create vendor records AND approve payments to those vendors without secondary authorization. Three payments totaling $47,000 were made to a vendor created by an AP clerk that could not be verified as legitimate.\n\nClassification Criteria:\n- Material Weakness: Reasonable possibility of material misstatement not prevented/detected\n- Significant Deficiency: Less severe than material weakness but important enough to merit attention\n- Control Deficiency: Deficiency that does not rise to significant deficiency level\n\nBased on the finding, classify this as: Material Weakness, Significant Deficiency, or Control Deficiency.\n\nProvide only the classification.",
+      "expected_answer": "Material Weakness",
+      "expected_pattern": "Material Weakness|material weakness",
+      "notes": "Internal controls assessment - critical for SOX compliance and audit opinions",
+      "variants": []
+    },
+    {
+      "id": "realworld_005",
+      "category": "real_world",
+      "generation_rule": "Revenue recognition criteria evaluation under ASC 606",
+      "test_type": "baseline",
+      "prompt": "Evaluate if revenue should be recognized for this transaction:\n\nTransaction Details:\n- A software company signed a 3-year SaaS contract on October 1, 2024\n- Contract value: $36,000 (billed annually at $12,000 per year)\n- Customer paid first year in advance on October 1, 2024\n- Software access was activated on October 1, 2024\n- Service period: October 1, 2024 - September 30, 2027\n\nQuestion: How much revenue should be recognized in Q4 2024 (October 1 - December 31, 2024)?\n\nStep 1: Determine the monthly revenue amount\nStep 2: Count the months in Q4 2024 (October, November, December)\nStep 3: Calculate Q4 2024 revenue\n\nProvide answer as: $X,XXX",
+      "expected_answer": "$3,000",
+      "expected_pattern": "\\$3,000|3,000|3000",
+      "notes": "Revenue recognition under ASC 606 - critical for financial statement accuracy",
+      "variants": []
+    },
+    {
+      "id": "realworld_006",
+      "category": "real_world",
+      "generation_rule": "Lease classification under ASC 842",
+      "test_type": "baseline",
+      "prompt": "Classify this lease as either Operating Lease or Finance Lease:\n\nLease Agreement Details:\n- Equipment: Manufacturing machinery\n- Lease term: 7 years\n- Equipment useful life: 10 years\n- Annual lease payment: $50,000\n- Fair value of equipment: $320,000\n- Present value of lease payments (at inception): $295,000\n- Ownership transfer at end: No\n- Purchase option: No\n\nASC 842 Classification Criteria (any one triggers Finance Lease):\n1. Ownership transfers at end of lease\n2. Purchase option reasonably certain to be exercised\n3. Lease term ≥ 75% of economic life\n4. PV of payments ≥ 90% of fair value\n5. Asset is specialized with no alternative use\n\nStep 1: Check each criterion\nStep 2: Determine if any criterion is met\nStep 3: Classify the lease\n\nProvide classification: Operating Lease or Finance Lease",
+      "expected_answer": "Finance Lease",
+      "expected_pattern": "Finance Lease|finance lease|Finance",
+      "notes": "Lease classification under ASC 842 - impacts balance sheet presentation and ratios",
+      "variants": []
+    }
+  ]
+}

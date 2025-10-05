@@ -1,0 +1,2 @@
+# OpenAI integration (required for LLM)
+openai==2.1.0
