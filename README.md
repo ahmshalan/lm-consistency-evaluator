@@ -333,23 +333,6 @@ Get your OpenAI API key:
    OPENAI_CHAT_MODEL=gpt-3.5-turbo
    ```
 
-## Contributing
-
-To add new test cases:
-
-1. Follow the test case format in `tests/test_cases.json`
-2. Include generation rules for synthetic cases
-3. Redact sensitive information from real-world cases
-4. Add both positive and negative examples
-5. Document expected behavior in notes field
-
-## Why This Structure is Professional
-
-✅ **Organized**: Clear separation of source code, tests, config, and scripts  
-✅ **Scalable**: Easy to add new features and components  
-✅ **Standard**: Follows Python best practices and conventions  
-✅ **Maintainable**: Logical grouping makes navigation intuitive  
-✅ **Production-Ready**: Clean structure suitable for deployment
 
 
 
